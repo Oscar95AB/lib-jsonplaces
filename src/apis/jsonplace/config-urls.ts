@@ -1,6 +1,5 @@
 import { Observable, take } from 'rxjs';
 import { fromFetch } from 'rxjs/fetch';
-import { fromPromise } from 'rxjs/internal/observable/innerFrom';
 import { switchMap } from 'rxjs/operators';
 
 export class ConfigUrls {
@@ -45,7 +44,7 @@ export class ConfigUrls {
               `${method} ${formatUrl}: ${response.status} ${response.statusText}`
             );
           }
-          return fromPromise(response.json()) as Observable<U>;
+          return response.json() as Promise<U>;
         })
       )
       .pipe(take(1));
