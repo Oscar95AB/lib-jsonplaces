@@ -55,6 +55,33 @@
       "root": "",
       "schematics": {},
       "sourceRoot": "src"
+    },
+    "ngx-typed-crud": {
+      "projectType": "library",
+      "root": "projects/ngx-typed-crud",
+      "sourceRoot": "projects/ngx-typed-crud/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/ngx-typed-crud/ng-package.json",
+            "tsConfig": "projects/ngx-typed-crud/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {}
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "ngx-typed-crud:build:development",
+            "tsConfig": "projects/ngx-typed-crud/tsconfig.spec.json"
+          }
+        }
+      }
     }
   },
   "version": 1

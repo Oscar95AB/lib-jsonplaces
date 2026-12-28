@@ -1,13 +1,16 @@
-<h3>POSTS</h3>
+<h2>Posts</h2>
+<button (click)="crear()">Crear post</button>
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
 <ul>
-  @for (post of listPosts(); track post.id) {
+  @for (post of lista(); track post.id) {
     <li>
       {{ post.title }}
-      <button (click)="getPost(post.id)">VER</button>
-      <button (click)="putPost()">MMODIFICAR</button>
-      <button (click)="deletePost(post.id)">BORRAR</button>
-      <button (click)="getPostComments(post.id)">Comentarios</button>
+      <button (click)="ver(post.id)">Ver</button>
+      <button (click)="modificar(post)">Modificar</button>
+      <button (click)="borrar(post.id)">Borrar</button>
+      <button (click)="comentarios(post.id)">Comentarios</button>
     </li>
   }
 </ul>
-<button (click)="postPost()">Alta Post</button>

@@ -1,62 +1,48 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { forkJoin } from 'rxjs';
-import { Album } from './../../../../apis/jsonplace/interfaces/album';
-import { RestAlbumService } from './../../../../apis/jsonplace/rest-album.service';
+import { Component, inject, signal } from '@angular/core';
+import { Album } from '../../../jsonplace/interfaces/album';
+import { RestAlbumService } from '../../../jsonplace/rest-album.service';
+import { ResultadoService } from '../resultado.service';
 
 @Component({
   selector: 'app-album-screen',
   templateUrl: './album-screen.component.html',
-  styleUrls: ['./album-screen.component.css'],
 })
-export class AlbumScreenComponent implements OnInit {
-  readonly listAlbums = signal<Album[]>([]);
+export class AlbumScreenComponent {
+  readonly rest = inject(RestAlbumService);
+  readonly resultado = inject(ResultadoService);
+  readonly lista = signal<Album[]>([]);
+  readonly error = signal('');
 
-  constructor(private _restAlbum: RestAlbumService) {}
-
-  ngOnInit() {
-    forkJoin({
-      // users: this._restUser.getAllUsers(),
-      listAlbums: this._restAlbum.getAllAlbums(),
-    }).subscribe((resp) => {
-      // this.listUsers = resp.users as any;
-      this.listAlbums.set(resp.listAlbums);
+  constructor() {
+    this.rest.getAll().subscribe({
+      next: (lista) => this.lista.set(lista),
+      error: (e: Error) => this.error.set(e.message),
     });
   }
 
-  // Posts
-  getAlbum(id: number) {
-    this._restAlbum.getAlbumId(id).subscribe((album) => {
-      console.log('get album:' + id, album);
-    });
+  ver(id: number) {
+    this.resultado.mostrar(`Ver album ${id}`, this.rest.get(id));
   }
-  postAlbum() {
-    const album: Album = {
-      id: 0,
-      title: 'prueba',
-      userId: 1,
-    };
-    this._restAlbum.postAlbum(album).subscribe((albumtResp) => {
-      console.log('Post post:' + album.title, albumtResp);
-    });
+
+  crear() {
+    this.resultado.mostrar(
+      'Crear album',
+      this.rest.create({ title: 'prueba', userId: 1 })
+    );
   }
-  putAlbum() {
-    const album: Album = {
-      id: 1,
-      title: 'prueba',
-      userId: 1,
-    };
-    this._restAlbum.putAlbum(album).subscribe((albumtResp) => {
-      console.log('Put post:' + album, albumtResp);
-    });
+
+  modificar(album: Album) {
+    this.resultado.mostrar(
+      `Modificar album ${album.id}`,
+      this.rest.update({ ...album, title: 'prueba' })
+    );
   }
-  deletePost(id: number) {
-    this._restAlbum.deleteAlbum(id).subscribe((album) => {
-      console.log('Delete album:' + id, album);
-    });
+
+  borrar(id: number) {
+    this.resultado.mostrar(`Borrar album ${id}`, this.rest.delete(id));
   }
-  getAlbumPhotos(id: number) {
-    this._restAlbum.getAlbumPhotos(id).subscribe((photos) => {
-      console.log('Photos del Album:' + id, photos);
-    });
+
+  fotos(id: number) {
+    this.resultado.mostrar(`Fotos del álbum ${id}`, this.rest.getPhotos(id));
   }
 }

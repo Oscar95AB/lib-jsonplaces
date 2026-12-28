@@ -1,13 +1,16 @@
-<h3>Albums</h3>
+<h2>Álbumes</h2>
+<button (click)="crear()">Crear álbum</button>
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
 <ul>
-  @for (album of listAlbums(); track album.id) {
+  @for (album of lista(); track album.id) {
     <li>
       {{ album.title }}
-      <button (click)="getAlbum(album.id)">VER</button>
-      <!--<button (click)="putPost()">MMODIFICAR</button>
-      <button (click)="deletePost(album.id)">BORRAR</button>
-      <button (click)="getPostComments(album.id)">Comentarios</button> -->
+      <button (click)="ver(album.id)">Ver</button>
+      <button (click)="modificar(album)">Modificar</button>
+      <button (click)="borrar(album.id)">Borrar</button>
+      <button (click)="fotos(album.id)">Fotos</button>
     </li>
   }
 </ul>
-<!-- <button (click)="postPost()">Alta Post</button> -->
