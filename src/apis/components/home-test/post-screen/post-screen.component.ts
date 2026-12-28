@@ -55,7 +55,7 @@ export class PostScreenComponent implements OnInit {
     });
   }
   deletePost(id: number) {
-    this._restPost.getPostId(id).subscribe((post) => {
+    this._restPost.deletePost(id).subscribe((post) => {
       console.log('Delete post:' + id, post);
     });
   }

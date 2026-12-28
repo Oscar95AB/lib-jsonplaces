@@ -33,7 +33,7 @@ export class RestAlbumService extends ConfigUrls {
   /* Catálogos de Album */
 
   getAlbumPhotos(albumId: number) {
-    const url = Urls.albums + albumId + Urls.comments;
+    const url = Urls.albums + albumId + Urls.fotos;
     return this.get<Photo[]>(url);
   }
 }

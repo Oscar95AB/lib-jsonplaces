@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { defaultIfEmpty, forkJoin, map, Observable, switchMap } from 'rxjs';
 import { ConfigUrls, Urls } from './config-urls';
 import { Album } from './interfaces/album';
+import { Comment } from './interfaces/comment';
 import { FilterUser } from './interfaces/filters/filter-user';
 import { Post } from './interfaces/post';
 import { TODO } from './interfaces/todo';
@@ -47,9 +48,9 @@ export class RestUsersService extends ConfigUrls {
 
   /* Catálogos de usuario */
 
-  getUserAlbum(userId: number): Observable<Album> {
+  getUserAlbum(userId: number): Observable<Album[]> {
     const url = Urls.users + userId + Urls.albums;
-    return this.get<Album>(url);
+    return this.get<Album[]>(url);
   }
   getUserTodo(userId: number): Observable<TODO[]> {
     const url = Urls.users + userId + Urls.todos;
@@ -60,7 +61,18 @@ export class RestUsersService extends ConfigUrls {
     return this.get<Post[]>(url);
   }
   getUserComments(userId: number): Observable<Comment[]> {
-    const url = Urls.users + userId + Urls.comments;
-    return this.get<Comment[]>(url);
+    // Los comentarios no tienen userId y /users/:id/comments los devuelve todos,
+    // así que se piden los de cada post del usuario.
+    return this.getUserPosts(userId).pipe(
+      switchMap((posts) =>
+        forkJoin(
+          posts.map((post) =>
+            this.get<Comment[]>(Urls.posts + post.id + Urls.comments)
+          )
+        )
+      ),
+      map((comments) => comments.flat()),
+      defaultIfEmpty([])
+    );
   }
 }
