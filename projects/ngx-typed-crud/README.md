@@ -2,7 +2,13 @@
 
 Servicios CRUD tipados para Angular. Defines la interfaz y la URL; el resto ya está hecho.
 
-> Aún no está publicada en npm. Requiere Angular 22.
+## Instalación
+
+```bash
+npm install ngx-typed-crud
+```
+
+Requiere Angular 22.
 
 ## Uso
 

@@ -1,5 +1,11 @@
 # lib-jsonplaces
 
+[![npm](https://img.shields.io/npm/v/ngx-typed-crud)](https://www.npmjs.com/package/ngx-typed-crud)
+
+```bash
+npm install ngx-typed-crud
+```
+
 - [`projects/ngx-typed-crud`](projects/ngx-typed-crud): librería Angular de servicios CRUD tipados. Su README explica cómo se usa.
 - [`src`](src): demo de la librería con [JSONPlaceholder](https://jsonplaceholder.typicode.com).
 
@@ -20,6 +26,7 @@ npm run build:lib  # librería, en dist/ngx-typed-crud
 3. **Angular 22.** Salto desde Angular 16: pantallas con signals y `@for`, sin `zone.js`, y tests con Vitest. ([#2](https://github.com/Oscar95AB/lib-jsonplaces/pull/2))
 4. **Librería `ngx-typed-crud`.** El CRUD genérico pasa a ser una librería reutilizable sobre `HttpClient`, y la app se convierte en su demo. ([#3](https://github.com/Oscar95AB/lib-jsonplaces/pull/3))
 5. **Licencia MIT.** ([#4](https://github.com/Oscar95AB/lib-jsonplaces/pull/4))
+6. **Publicación en npm.** Versión 0.1.0 de [`ngx-typed-crud`](https://www.npmjs.com/package/ngx-typed-crud).
 
 ## Licencia
 
