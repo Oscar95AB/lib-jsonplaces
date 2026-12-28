@@ -1,18 +1,20 @@
-<h3>USUARIOS</h3>
-<button (click)="filtrar()">Buscar</button>
-<button (click)="postUser()">Alta usuario</button>
+<h2>Usuarios</h2>
+<button (click)="filtrar()">Filtrar</button>
+<button (click)="crear()">Crear usuario</button>
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
 <ul>
-  @for (user of listUsers(); track user.id) {
+  @for (user of lista(); track user.id) {
     <li>
       {{ user.name }}
-      <button (click)="getUser(user.id)">VER</button>
-      <button (click)="putUser(user)">MMODIFICAR</button>
-      <button (click)="deleteUser(user.id)">BORRAR</button>
-      <button (click)="getUserAlbum(user.id)">Catálogo</button>
-      <button (click)="getUserTodo(user.id)">TODOS</button>
-      <button (click)="getUserPosts(user.id)">Post</button>
-      <button (click)="getUserComments(user.id)">Comentarios</button>
+      <button (click)="ver(user.id)">Ver</button>
+      <button (click)="modificar(user)">Modificar</button>
+      <button (click)="borrar(user.id)">Borrar</button>
+      <button (click)="albumes(user.id)">Álbumes</button>
+      <button (click)="tareas(user.id)">Tareas</button>
+      <button (click)="posts(user.id)">Posts</button>
+      <button (click)="comentarios(user.id)">Comentarios</button>
     </li>
   }
 </ul>
-
