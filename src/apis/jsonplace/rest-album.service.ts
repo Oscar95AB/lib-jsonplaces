@@ -1,39 +1,14 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { ConfigUrls, Urls } from './config-urls';
+import { CrudService } from 'ngx-typed-crud';
+import { API_URL } from './api-url';
 import { Album } from './interfaces/album';
 import { Photo } from './interfaces/photo';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class RestAlbumService extends ConfigUrls {
-  constructor() {
-    super();
-  }
-  getAllAlbums(): Observable<Album[]> {
-    return this.get<Album[]>(Urls.albums);
-  }
+@Injectable({ providedIn: 'root' })
+export class RestAlbumService extends CrudService<Album> {
+  protected readonly url = `${API_URL}/albums`;
 
-  getAlbumId(id: number): Observable<Album> {
-    return this.get<Album>(Urls.albums, id);
-  }
-
-  postAlbum(album: Album): Observable<Album> {
-    album = { ...album, id: 0 };
-    return this.post<Album>(Urls.albums, album);
-  }
-  putAlbum(album: Album): Observable<Album> {
-    return this.put<Album>(Urls.albums, album);
-  }
-  deleteAlbum(id: number): Observable<Album> {
-    return this.delete<Album>(Urls.albums, id);
-  }
-
-  /* Catálogos de Album */
-
-  getAlbumPhotos(albumId: number) {
-    const url = Urls.albums + albumId + Urls.fotos;
-    return this.get<Photo[]>(url);
+  getPhotos(albumId: number) {
+    return this.getRelated<Photo>(albumId, 'photos');
   }
 }

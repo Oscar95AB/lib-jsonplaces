@@ -1,111 +1,81 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { DetailUser } from './../../../../apis/jsonplace/interfaces/user';
-import { RestUsersService } from './../../../../apis/jsonplace/rest-user.service';
-import { forkJoin } from 'rxjs';
+import { Component, inject, signal } from '@angular/core';
+import { DetailUser } from '../../../jsonplace/interfaces/user';
+import { RestUsersService } from '../../../jsonplace/rest-user.service';
+import { ResultadoService } from '../resultado.service';
 
 @Component({
   selector: 'app-user-screen',
   templateUrl: './user-screen.component.html',
-  styleUrls: ['./user-screen.component.css'],
 })
-export class UserScreenComponent implements OnInit {
-  readonly listUsers = signal<DetailUser[]>([]);
-  listPosts: any[] = [];
-  constructor(private _restUser: RestUsersService) {
-    forkJoin({
-      users: this._restUser.getAllUsers(),
-      // posts: this._restPost.getAllPosts(),
-    }).subscribe((resp) => {
-      this.listUsers.set(resp.users);
-      // this.listPosts = resp.posts;
+export class UserScreenComponent {
+  readonly rest = inject(RestUsersService);
+  readonly resultado = inject(ResultadoService);
+  readonly lista = signal<DetailUser[]>([]);
+  readonly error = signal('');
+
+  constructor() {
+    this.rest.getAll().subscribe({
+      next: (lista) => this.lista.set(lista),
+      error: (e: Error) => this.error.set(e.message),
     });
   }
 
-  getUser(id: number) {
-    this._restUser.getUserId(id).subscribe((user) => {
-      console.log('Usuario:' + id, user);
-    });
+  ver(id: number) {
+    this.resultado.mostrar(`Ver usuario ${id}`, this.rest.get(id));
   }
 
-  getAllUsers() {
-    this._restUser.getAllUsers().subscribe((users) => {
-      console.log('Todos los usuarios', users);
-    });
-  }
-
-  postUser() {
-    const user = {
-      id: 0,
-      name: 'Joselito',
-      username: 'El cantaor',
-      email: 'joselito_cantaor@email.es',
-      phone: '+34668597845',
-      website: 'https://ww',
-      address: {
-        street: 'madrid',
-        suite: 'madrid',
-        city: 'madrid',
-        zipcode: 'madrid',
-        geo: {
-          lat: '-37.3159',
-          lng: '81.1496',
+  crear() {
+    this.resultado.mostrar(
+      'Crear usuario',
+      this.rest.create({
+        name: 'Joselito',
+        username: 'El cantaor',
+        email: 'joselito@example.com',
+        phone: '600000000',
+        website: 'example.com',
+        address: {
+          street: 'Mayor',
+          suite: '1',
+          city: 'Madrid',
+          zipcode: '28001',
+          geo: { lat: '40.4', lng: '-3.7' },
         },
-      },
-      company: {
-        bs: 'harness real-time e-markets',
-        catchPhrase: 'Multi-layered client-server neural-net',
-        name: 'Romaguera-Crona',
-      },
-    };
-    this._restUser.postUser(user).subscribe((user) => {
-      console.log('Usuario Creado:', user);
-    });
+        company: { name: 'Prueba', catchPhrase: 'prueba', bs: 'prueba' },
+      })
+    );
   }
-  putUser(user: DetailUser) {
-    this._restUser.putUser(user).subscribe((user) => {
-      console.log('Usuario Modificado:', user);
-    });
+
+  modificar(user: DetailUser) {
+    this.resultado.mostrar(
+      `Modificar usuario ${user.id}`,
+      this.rest.update({ ...user, name: 'prueba' })
+    );
   }
-  deleteUser(id: number) {
-    this._restUser.deleteUser(id).subscribe((user) => {
-      console.log('Usuario Borrado', user);
-    });
+
+  borrar(id: number) {
+    this.resultado.mostrar(`Borrar usuario ${id}`, this.rest.delete(id));
   }
+
   filtrar() {
-    const filtros = {
-      address: {
-        geo: {
-          lat: '-37.3159',
-          lng: '81.1496',
-        },
-      },
-    };
-    this._restUser.filterUser(filtros).subscribe((user) => {
-      console.log('Usuarios Filtrado', user);
-    });
+    this.resultado.mostrar(
+      'Filtrar por address.geo.lat',
+      this.rest.filter({ address: { geo: { lat: '-37.3159' } } })
+    );
   }
 
-  // Catalogo
-  getUserAlbum(id: number) {
-    this._restUser.getUserAlbum(id).subscribe((Albums) => {
-      console.log('Album de Usuario 1', Albums);
-    });
-  }
-  getUserTodo(id: number) {
-    this._restUser.getUserTodo(id).subscribe((Albums) => {
-      console.log('Todo de Usuario 1', Albums);
-    });
-  }
-  getUserPosts(id: number) {
-    this._restUser.getUserPosts(id).subscribe((Albums) => {
-      console.log('POSTS de Usuario 1', Albums);
-    });
-  }
-  getUserComments(id: number) {
-    this._restUser.getUserComments(id).subscribe((Albums) => {
-      console.log('COMMENTS de Usuario 1', Albums);
-    });
+  albumes(id: number) {
+    this.resultado.mostrar(`Álbumes del usuario ${id}`, this.rest.getAlbums(id));
   }
 
-  ngOnInit() {}
+  tareas(id: number) {
+    this.resultado.mostrar(`Tareas del usuario ${id}`, this.rest.getTodos(id));
+  }
+
+  posts(id: number) {
+    this.resultado.mostrar(`Posts del usuario ${id}`, this.rest.getPosts(id));
+  }
+
+  comentarios(id: number) {
+    this.resultado.mostrar(`Comentarios del usuario ${id}`, this.rest.getComments(id));
+  }
 }
