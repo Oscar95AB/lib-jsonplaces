@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Servicios CRUD tipados para Angular: defines la URL y la interfaz, y tienes get, create, update, patch, delete y filter.",
   "keywords": ["angular", "crud", "rest", "http", "typescript"],
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Oscar95AB/lib-jsonplaces.git",
