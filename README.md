@@ -13,6 +13,14 @@ npm run build      # demo
 npm run build:lib  # librería, en dist/ngx-typed-crud
 ```
 
+## Historia del proyecto
+
+1. **Primera versión (julio de 2023).** App de práctica en Angular 16 con servicios para usuarios, posts y álbumes de JSONPlaceholder, sobre una clase base con `fetch` y filtros anidados.
+2. **Arreglos (diciembre de 2026).** El proyecto vuelve a instalarse y compilar. Se corrigen las fotos de los álbumes, los comentarios por usuario, el botón de borrar posts, los tipos, los errores HTTP y la codificación de los filtros. ([#1](https://github.com/Oscar95AB/lib-jsonplaces/pull/1))
+3. **Angular 22.** Salto desde Angular 16: pantallas con signals y `@for`, sin `zone.js`, y tests con Vitest. ([#2](https://github.com/Oscar95AB/lib-jsonplaces/pull/2))
+4. **Librería `ngx-typed-crud`.** El CRUD genérico pasa a ser una librería reutilizable sobre `HttpClient`, y la app se convierte en su demo. ([#3](https://github.com/Oscar95AB/lib-jsonplaces/pull/3))
+5. **Licencia MIT.** ([#4](https://github.com/Oscar95AB/lib-jsonplaces/pull/4))
+
 ## Licencia
 
 [MIT](LICENSE)
