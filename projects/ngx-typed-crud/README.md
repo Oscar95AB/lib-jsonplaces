@@ -61,3 +61,7 @@ getPosts(userId: number) {
 
 - El recurso debe tener un campo llamado `id`.
 - Las listas deben llegar como un array, no envueltas en `{ data: [...] }`.
+
+## Licencia
+
+[MIT](LICENSE)

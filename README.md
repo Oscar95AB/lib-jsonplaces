@@ -12,3 +12,7 @@ npm test           # tests de la librería y de la demo
 npm run build      # demo
 npm run build:lib  # librería, en dist/ngx-typed-crud
 ```
+
+## Licencia
+
+[MIT](LICENSE)
