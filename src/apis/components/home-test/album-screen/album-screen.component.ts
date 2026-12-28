@@ -1,18 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { Album } from './../../../../apis/jsonplace/interfaces/album';
 import { RestAlbumService } from './../../../../apis/jsonplace/rest-album.service';
 
 @Component({
   selector: 'app-album-screen',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './album-screen.component.html',
   styleUrls: ['./album-screen.component.css'],
 })
 export class AlbumScreenComponent implements OnInit {
-  listAlbums: Album[] = [];
+  readonly listAlbums = signal<Album[]>([]);
 
   constructor(private _restAlbum: RestAlbumService) {}
 
@@ -22,7 +19,7 @@ export class AlbumScreenComponent implements OnInit {
       listAlbums: this._restAlbum.getAllAlbums(),
     }).subscribe((resp) => {
       // this.listUsers = resp.users as any;
-      this.listAlbums = resp.listAlbums;
+      this.listAlbums.set(resp.listAlbums);
     });
   }
 
