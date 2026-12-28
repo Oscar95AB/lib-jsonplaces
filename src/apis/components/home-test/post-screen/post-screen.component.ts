@@ -1,18 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { Post } from './../../../../apis/jsonplace/interfaces/post';
 import { RestPostService } from './../../../../apis/jsonplace/rest-post.service';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule],
   selector: 'app-post-screen',
   templateUrl: './post-screen.component.html',
   styleUrls: ['./post-screen.component.css'],
 })
 export class PostScreenComponent implements OnInit {
-  listPosts: Post[] = [];
+  readonly listPosts = signal<Post[]>([]);
 
   constructor(private _restPost: RestPostService) {}
 
@@ -22,7 +19,7 @@ export class PostScreenComponent implements OnInit {
       posts: this._restPost.getAllPosts(),
     }).subscribe((resp) => {
       // this.listUsers = resp.users as any;
-      this.listPosts = resp.posts;
+      this.listPosts.set(resp.posts);
     });
   }
 

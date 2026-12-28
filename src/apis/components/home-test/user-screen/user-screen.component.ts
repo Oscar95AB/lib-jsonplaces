@@ -1,25 +1,22 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { DetailUser } from './../../../../apis/jsonplace/interfaces/user';
 import { RestUsersService } from './../../../../apis/jsonplace/rest-user.service';
 import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-user-screen',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './user-screen.component.html',
   styleUrls: ['./user-screen.component.css'],
 })
 export class UserScreenComponent implements OnInit {
-  listUsers: DetailUser[] = [];
+  readonly listUsers = signal<DetailUser[]>([]);
   listPosts: any[] = [];
   constructor(private _restUser: RestUsersService) {
     forkJoin({
       users: this._restUser.getAllUsers(),
       // posts: this._restPost.getAllPosts(),
     }).subscribe((resp) => {
-      this.listUsers = resp.users as any;
+      this.listUsers.set(resp.users);
       // this.listPosts = resp.posts;
     });
   }
