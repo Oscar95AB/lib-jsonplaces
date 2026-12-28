@@ -14,7 +14,12 @@
       "dom",
       "dom.iterable"
     ],
-    "types": []
+    "types": [],
+    "paths": {
+      "ngx-typed-crud": [
+        "./projects/ngx-typed-crud/src/public-api.ts"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "strictTemplates": true,

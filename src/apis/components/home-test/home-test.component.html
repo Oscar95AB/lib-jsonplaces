@@ -1,3 +1,35 @@
-<!-- <app-user-screen></app-user-screen> -->
-<!-- <app-post-screen></app-post-screen> -->
-<app-album-screen></app-album-screen>
+<nav>
+  <button (click)="pantalla.set('usuarios')">Usuarios</button>
+  <button (click)="pantalla.set('posts')">Posts</button>
+  <button (click)="pantalla.set('albumes')">Álbumes</button>
+</nav>
+
+<main>
+  <section>
+    @switch (pantalla()) {
+      @case ('usuarios') {
+        <app-user-screen />
+      }
+      @case ('posts') {
+        <app-post-screen />
+      }
+      @case ('albumes') {
+        <app-album-screen />
+      }
+    }
+  </section>
+
+  <aside aria-live="polite">
+    <h2>Respuesta</h2>
+    @if (resultado.titulo()) {
+      <p>{{ resultado.titulo() }}</p>
+      @if (resultado.error()) {
+        <p role="alert">{{ resultado.error() }}</p>
+      } @else {
+        <pre>{{ resultado.valor() | json }}</pre>
+      }
+    } @else {
+      <p>Pulsa un botón para ver qué devuelve la API.</p>
+    }
+  </aside>
+</main>

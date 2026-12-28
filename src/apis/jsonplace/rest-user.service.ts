@@ -1,75 +1,37 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { CrudService } from 'ngx-typed-crud';
 import { defaultIfEmpty, forkJoin, map, Observable, switchMap } from 'rxjs';
-import { ConfigUrls, Urls } from './config-urls';
+import { API_URL } from './api-url';
 import { Album } from './interfaces/album';
 import { Comment } from './interfaces/comment';
-import { FilterUser } from './interfaces/filters/filter-user';
 import { Post } from './interfaces/post';
 import { TODO } from './interfaces/todo';
 import { DetailUser } from './interfaces/user';
+import { RestPostService } from './rest-post.service';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class RestUsersService extends ConfigUrls {
-  constructor() {
-    super();
-  }
-  /**
-   *  Get all users frrm JSONplaceholder
-   */
+@Injectable({ providedIn: 'root' })
+export class RestUsersService extends CrudService<DetailUser> {
+  protected readonly url = `${API_URL}/users`;
+  private readonly posts = inject(RestPostService);
 
-  getAllUsers(): Observable<DetailUser[]> {
-    return this.get<DetailUser[]>(Urls.users);
+  getAlbums(userId: number) {
+    return this.getRelated<Album>(userId, 'albums');
   }
 
-  /**
-   * @param id id of user to search
-   * @return User with the id Param
-   *
-   */
-  getUserId(id: number): Observable<DetailUser> {
-    return this.get<DetailUser>(Urls.users, id);
+  getTodos(userId: number) {
+    return this.getRelated<TODO>(userId, 'todos');
   }
 
-  postUser(user: DetailUser): Observable<DetailUser> {
-    return this.post<DetailUser>(Urls.users, user);
-  }
-  putUser(user: DetailUser): Observable<DetailUser> {
-    return this.put<DetailUser>(Urls.users, user);
-  }
-  deleteUser(id: number): Observable<DetailUser> {
-    return this.delete<DetailUser>(Urls.users, id);
+  getPosts(userId: number) {
+    return this.getRelated<Post>(userId, 'posts');
   }
 
-  filterUser(filters: FilterUser): Observable<DetailUser[]> {
-    return this.filter<FilterUser, DetailUser[]>(Urls.users, filters);
-  }
-
-  /* Catálogos de usuario */
-
-  getUserAlbum(userId: number): Observable<Album[]> {
-    const url = Urls.users + userId + Urls.albums;
-    return this.get<Album[]>(url);
-  }
-  getUserTodo(userId: number): Observable<TODO[]> {
-    const url = Urls.users + userId + Urls.todos;
-    return this.get<TODO[]>(url);
-  }
-  getUserPosts(userId: number): Observable<Post[]> {
-    const url = Urls.users + userId + Urls.posts;
-    return this.get<Post[]>(url);
-  }
-  getUserComments(userId: number): Observable<Comment[]> {
-    // Los comentarios no tienen userId y /users/:id/comments los devuelve todos,
-    // así que se piden los de cada post del usuario.
-    return this.getUserPosts(userId).pipe(
+  // Los comentarios no tienen userId y /users/:id/comments los devuelve todos,
+  // así que se piden los de cada post del usuario.
+  getComments(userId: number): Observable<Comment[]> {
+    return this.getPosts(userId).pipe(
       switchMap((posts) =>
-        forkJoin(
-          posts.map((post) =>
-            this.get<Comment[]>(Urls.posts + post.id + Urls.comments)
-          )
-        )
+        forkJoin(posts.map((post) => this.posts.getComments(post.id)))
       ),
       map((comments) => comments.flat()),
       defaultIfEmpty([])

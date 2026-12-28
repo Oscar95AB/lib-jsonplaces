@@ -1,64 +1,48 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { forkJoin } from 'rxjs';
-import { Post } from './../../../../apis/jsonplace/interfaces/post';
-import { RestPostService } from './../../../../apis/jsonplace/rest-post.service';
+import { Component, inject, signal } from '@angular/core';
+import { Post } from '../../../jsonplace/interfaces/post';
+import { RestPostService } from '../../../jsonplace/rest-post.service';
+import { ResultadoService } from '../resultado.service';
 
 @Component({
   selector: 'app-post-screen',
   templateUrl: './post-screen.component.html',
-  styleUrls: ['./post-screen.component.css'],
 })
-export class PostScreenComponent implements OnInit {
-  readonly listPosts = signal<Post[]>([]);
+export class PostScreenComponent {
+  readonly rest = inject(RestPostService);
+  readonly resultado = inject(ResultadoService);
+  readonly lista = signal<Post[]>([]);
+  readonly error = signal('');
 
-  constructor(private _restPost: RestPostService) {}
-
-  ngOnInit() {
-    forkJoin({
-      // users: this._restUser.getAllUsers(),
-      posts: this._restPost.getAllPosts(),
-    }).subscribe((resp) => {
-      // this.listUsers = resp.users as any;
-      this.listPosts.set(resp.posts);
+  constructor() {
+    this.rest.getAll().subscribe({
+      next: (lista) => this.lista.set(lista),
+      error: (e: Error) => this.error.set(e.message),
     });
   }
 
-  // Posts
-  getPost(id: number) {
-    this._restPost.getPostId(id).subscribe((post) => {
-      console.log('get post:' + id, post);
-    });
+  ver(id: number) {
+    this.resultado.mostrar(`Ver post ${id}`, this.rest.get(id));
   }
-  postPost() {
-    const post: Post = {
-      body: 'prueba',
-      id: 0,
-      title: 'prueba',
-      userId: 1,
-    };
-    this._restPost.postPost(post).subscribe((postResp) => {
-      console.log('Post post:' + post.body, postResp);
-    });
+
+  crear() {
+    this.resultado.mostrar(
+      'Crear post',
+      this.rest.create({ title: 'prueba', body: 'prueba', userId: 1 })
+    );
   }
-  putPost() {
-    const post: Post = {
-      body: 'prueba',
-      id: 1,
-      title: 'prueba',
-      userId: 1,
-    };
-    this._restPost.putPost(post).subscribe((postResp) => {
-      console.log('Put post:' + post, postResp);
-    });
+
+  modificar(post: Post) {
+    this.resultado.mostrar(
+      `Modificar post ${post.id}`,
+      this.rest.update({ ...post, title: 'prueba' })
+    );
   }
-  deletePost(id: number) {
-    this._restPost.deletePost(id).subscribe((post) => {
-      console.log('Delete post:' + id, post);
-    });
+
+  borrar(id: number) {
+    this.resultado.mostrar(`Borrar post ${id}`, this.rest.delete(id));
   }
-  getPostComments(id: number) {
-    this._restPost.getPostComments(id).subscribe((comments) => {
-      console.log('Comments del Post:' + id, comments);
-    });
+
+  comentarios(id: number) {
+    this.resultado.mostrar(`Comentarios del post ${id}`, this.rest.getComments(id));
   }
 }
