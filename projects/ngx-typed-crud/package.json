@@ -5,11 +5,11 @@
   "keywords": ["angular", "crud", "rest", "http", "typescript"],
   "license": "MIT",
   "author": "Óscar (https://github.com/Oscar95AB)",
-  "homepage": "https://github.com/Oscar95AB/lib-jsonplaces/tree/main/projects/ngx-typed-crud#readme",
-  "bugs": "https://github.com/Oscar95AB/lib-jsonplaces/issues",
+  "homepage": "https://github.com/Oscar95AB/ngx-typed-crud/tree/main/projects/ngx-typed-crud#readme",
+  "bugs": "https://github.com/Oscar95AB/ngx-typed-crud/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Oscar95AB/lib-jsonplaces.git",
+    "url": "git+https://github.com/Oscar95AB/ngx-typed-crud.git",
     "directory": "projects/ngx-typed-crud"
   },
   "peerDependencies": {
