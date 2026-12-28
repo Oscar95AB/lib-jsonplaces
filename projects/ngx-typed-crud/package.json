@@ -4,6 +4,9 @@
   "description": "Servicios CRUD tipados para Angular: defines la URL y la interfaz, y tienes get, create, update, patch, delete y filter.",
   "keywords": ["angular", "crud", "rest", "http", "typescript"],
   "license": "MIT",
+  "author": "Óscar (https://github.com/Oscar95AB)",
+  "homepage": "https://github.com/Oscar95AB/lib-jsonplaces/tree/main/projects/ngx-typed-crud#readme",
+  "bugs": "https://github.com/Oscar95AB/lib-jsonplaces/issues",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Oscar95AB/lib-jsonplaces.git",
