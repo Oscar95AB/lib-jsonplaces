@@ -40,26 +40,27 @@ export class ConfigUrls {
     })
       .pipe(
         switchMap((response) => {
+          if (!response.ok) {
+            throw new Error(
+              `${method} ${formatUrl}: ${response.status} ${response.statusText}`
+            );
+          }
           return fromPromise(response.json()) as Observable<U>;
         })
       )
       .pipe(take(1));
   }
 
-  private filterLoop<U>(
-    filters: U,
-    parent: string = '',
-    queryString: string = ''
-  ): string {
-    Object.keys(filters as Object).forEach((f) => {
-      const value = (filters as any)[f];
-      if (typeof value === 'object') {
-        queryString += this.filterLoop<any>(value, parent + f + '.') + '&';
-      } else {
-        queryString += `${parent + f}=${value}&`;
-      }
-    });
-    return queryString.substring(0, queryString.length - 1);
+  private filterLoop(filters: object, parent: string = ''): string {
+    return Object.entries(filters)
+      .filter(([, value]) => value !== undefined && value !== null)
+      .map(([key, value]) =>
+        typeof value === 'object'
+          ? this.filterLoop(value, parent + key + '.')
+          : `${encodeURIComponent(parent + key)}=${encodeURIComponent(value)}`
+      )
+      .filter((param) => param !== '')
+      .join('&');
   }
 
   protected get<U>(url: string, id?: number): Observable<U> {
@@ -78,7 +79,7 @@ export class ConfigUrls {
     return this.comunActions<U>(url, 'DELETE', id);
   }
 
-  protected filter<E, U>(url: string, filters: E): Observable<U> {
+  protected filter<E extends object, U>(url: string, filters: E): Observable<U> {
     const queryString = '?' + this.filterLoop(filters);
     return this.comunActions<U>(url + queryString, 'GET');
   }
