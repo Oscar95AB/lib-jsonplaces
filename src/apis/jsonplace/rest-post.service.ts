@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ConfigUrls, Urls } from './config-urls';
+import { Comment } from './interfaces/comment';
 import { Post } from './interfaces/post';
 @Injectable({
   providedIn: 'root',
